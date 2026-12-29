@@ -43,6 +43,7 @@
   2. **Transliterasi Latin Indonesia** (*italic*, tepat di atas terjemahan)
   3. **Terjemahan Bahasa Indonesia** & rujukan sumber (`QS.` / `HR.`)
 - Tidak mengambil fokus keyboard saat mengetik, **otomatis dijeda** saat kursor diarahkan ke kartu (*hover-to-pause*), dan dilengkapi tombol **Salin** (menyalin Arab + Transliterasi + Terjemahan + Rujukan), **Berikutnya**, serta **Tutup**.
+- **Acak Tanpa Pengulangan (*Shuffle-Bag*):** Item muncul secara **acak** dan **tidak akan berulang** sampai seluruh item pada filter aktif selesai ditampilkan, baru kemudian diacak ulang untuk siklus berikutnya. Progres disimpan di `%APPDATA%\AlarmSholat\reminder_deck.json` sehingga tetap berlanjut walau aplikasi atau Windows di-restart.
 - Filter **Kategori**, **Tema**, dan **Interval** (`15 menit / 30 menit / 1 jam / 2 jam`) dapat diatur di **Pengaturan → Alarm & Suara**, atau dipanggil kapan saja lewat klik kanan ikon System Tray → **Tampilkan Ayat / Hadits / Dzikir**.
 
 ### 3. Suara Takbir Default, MP3 Adzan Kustom & Snooze 5 Menit
@@ -112,7 +113,7 @@ File yang dihasilkan:
 Unit test di `tests/PrayerTimeTests.cs` memverifikasi akurasi jadwal sholat (Jakarta, Kab. Ogan Ilir, dll.), Imsak/Dhuha, 300 item unik Ayat/Hadits/Dzikir (Arab + transliterasi Latin bebas karakter Arab tertinggal), ekstraksi `takbir.mp3`, round-trip JSON, serta audit tata letak DPI 100% & 150% (**1.362 assertion lulus**).
 
 ```powershell
-& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /codepage:65001 /define:TEST_BUILD /out:"tests\PrayerTimeTests.exe" "/resource:assets\tajmahal_bg.jpg,AlarmSholat.tajmahal_bg.jpg" "/resource:assets\takbir.mp3,AlarmSholat.takbir.mp3" /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Runtime.Serialization.dll /r:System.Xml.dll src\Models\City.cs src\Models\Data\AyatData.cs src\Models\Data\HaditsData.cs src\Models\Data\DzikirData.cs src\Models\QuranVerses.cs src\Models\AppSettings.cs src\Services\ArabicTransliterator.cs src\Services\PrayerTimeCalculator.cs src\Services\LocationSearchService.cs src\Services\AudioService.cs src\Services\IconHelper.cs src\Services\DwmHelper.cs src\UI\UiScale.cs src\UI\AlarmPopupForm.cs src\UI\VersePopupForm.cs src\UI\SettingsForm.cs src\UI\MainForm.cs installer\SetupProgram.cs tests\PrayerTimeTests.cs
+& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /codepage:65001 /define:TEST_BUILD /out:"tests\PrayerTimeTests.exe" "/resource:assets\tajmahal_bg.jpg,AlarmSholat.tajmahal_bg.jpg" "/resource:assets\takbir.mp3,AlarmSholat.takbir.mp3" /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Runtime.Serialization.dll /r:System.Xml.dll src\Models\City.cs src\Models\Data\AyatData.cs src\Models\Data\HaditsData.cs src\Models\Data\DzikirData.cs src\Models\QuranVerses.cs src\Models\AppSettings.cs src\Services\ArabicTransliterator.cs src\Services\ReminderDeck.cs src\Services\PrayerTimeCalculator.cs src\Services\LocationSearchService.cs src\Services\AudioService.cs src\Services\IconHelper.cs src\Services\DwmHelper.cs src\UI\UiScale.cs src\UI\AlarmPopupForm.cs src\UI\VersePopupForm.cs src\UI\SettingsForm.cs src\UI\MainForm.cs installer\SetupProgram.cs tests\PrayerTimeTests.cs
 .\tests\PrayerTimeTests.exe
 ```
 
@@ -153,7 +154,8 @@ AlarmSholat/
 │   │   ├── DwmHelper.cs              # Gaya title bar, rounded corner & transisi Windows 11
 │   │   ├── IconHelper.cs             # Generator ikon system tray & rounded rectangle
 │   │   ├── LocationSearchService.cs  # Pencarian koordinat online (OpenStreetMap Nominatim)
-│   │   └── PrayerTimeCalculator.cs   # Astronomi jadwal sholat, Imsak, Dhuha & Hijriah
+│   │   ├── PrayerTimeCalculator.cs   # Astronomi jadwal sholat, Imsak, Dhuha & Hijriah
+│   │   └── ReminderDeck.cs           # Shuffle-bag acak tanpa pengulangan (tersimpan di JSON)
 │   └── UI/
 │       ├── MainForm.cs               # Kanvas double-buffered Taj Mahal & System Tray
 │       ├── SettingsForm.cs           # Pengaturan Lokasi, Alarm/Suara, Filter & Sistem
